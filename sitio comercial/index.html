@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUTBOL RETRO</title>
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>FUTBOL RETRO</h1>
+        <nav>
+            <a href="#">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="contacto.html">Contactos</a>
+
+            <!-- Icono del carrito -->
+            <div class="carrito-icono" id="iconoCarrito">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="contador" id="contadorCarrito">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Ventana del carrito -->
+    <div id="carrito">
+        <h3>Tu carrito</h3>
+        <ul id="listaCarrito"></ul>
+        <p><strong>Total:</strong> $<span id="totalCarrito">0</span></p>
+        <button id="vaciarCarrito">Vaciar carrito</button>
+    </div>
+
+    <section>
+        <div class="card">
+            <img src="./img/psg 2001.jpg" alt="">
+            <div class="card-titulo"><h3>PSG 2001</h3></div>
+            <div class="card-descripcion">
+                <p>$200</p>
+                <button>Comprar</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./img/Real Madrid 2012.jpg" alt="">
+            <div class="card-titulo"><h3>Real Madrid 2012</h3></div>
+            <div class="card-descripcion">
+                <p>$120</p>
+                <button>Comprar</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./img/Chelsea 2012.jpg" alt="">
+            <div class="card-titulo"><h3>Chelsea 2012</h3></div>
+            <div class="card-descripcion">
+                <p>$100</p>
+                <button>Comprar</button>
+            </div>
+        </div>
+    </section>
+    <section>
+        <div class="card">
+            <img src="./img/juventus 2019.jpg" alt="">
+            <div class="card-titulo"><h3>Juventus 2019</h3></div>
+            <div class="card-descripcion">
+                <p>$130</p>
+                <button>Comprar</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./img/Juventus 2005.jpg" alt="">
+            <div class="card-titulo"><h3>Juventus 2019</h3></div>
+            <div class="card-descripcion">
+                <p>$150</p>
+                <button>Comprar</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./img/PSG 2017.jpg" alt="">
+            <div class="card-titulo"><h3>PSG 2017</h3></div>
+            <div class="card-descripcion">
+                <p>$120</p>
+                <button>Comprar</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; Remeras store - derechos reservados
+        <div class="social-icons">
+            <a href="https://www.facebook.com/camisetas.retro/?locale=es_LA"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://x.com/EleteTSC"><i class="fab fa-x"></i></a>
+            <a href=""><i class="fab fa-instagram"></i></a>
+            <a href=""><i class="fab fa-youtube"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        const botonesComprar = document.querySelectorAll("button");
+        const listaCarrito = document.getElementById("listaCarrito");
+        const totalCarrito = document.getElementById("totalCarrito");
+        const contadorCarrito = document.getElementById("contadorCarrito");
+        const carritoVentana = document.getElementById("carrito");
+        const iconoCarrito = document.getElementById("iconoCarrito");
+        const vaciarCarrito = document.getElementById("vaciarCarrito");
+
+        let carrito = [];
+        let total = 0;
+
+        botonesComprar.forEach(boton => {
+            boton.addEventListener("click", (e) => {
+                const card = e.target.closest(".card");
+                const nombre = card.querySelector("h3").textContent;
+                const precio = parseFloat(card.querySelector("p").textContent.replace("$", ""));
+                
+                carrito.push({ nombre, precio });
+                total += precio;
+
+                actualizarCarrito();
+            });
+        });
+
+        function actualizarCarrito() {
+            listaCarrito.innerHTML = "";
+            carrito.forEach(item => {
+                const li = document.createElement("li");
+                li.innerHTML = `${item.nombre} <span>$${item.precio}</span>`;
+                listaCarrito.appendChild(li);
+            });
+            contadorCarrito.textContent = carrito.length;
+            totalCarrito.textContent = total.toFixed(2);
+        }
+
+        iconoCarrito.addEventListener("click", () => {
+            carritoVentana.style.display = carritoVentana.style.display === "block" ? "none" : "block";
+        });
+
+        vaciarCarrito.addEventListener("click", () => {
+            carrito = [];
+            total = 0;
+            actualizarCarrito();
+        });
+    </script>
+</body>
+</html>
